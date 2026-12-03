@@ -23,7 +23,7 @@
 
 ## Workflow preview
 
-<!-- RYZE_VIDEO_ATTACHMENT -->
+https://github.com/user-attachments/assets/faab2e85-33f6-4a71-aa3a-854084f6ef92
 
 <p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - PPC MCP and Claude PPC Skills workflow comparison"></p>
 
