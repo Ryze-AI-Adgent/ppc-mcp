@@ -1,0 +1,6 @@
+Keyword,Campaign name,Ad group,Match type,Quality score,Expected CTR,Ad relevance,Landing page experience,Impressions,Clicks,Spend,Conversions
+family tent,Search - Generic tents,Family tents,Phrase,6,Average,Average,Below average,5000,150,135.00,6
+camping tents,Search - Generic tents,Family tents,Broad,4,Below average,Average,Below average,9000,200,180.00,3
+backpacking tent,Search - Generic tents,Backpacking tents,Phrase,7,Average,Above average,Average,4000,160,160.00,6
+trailpeak,Search - Brand,Brand,Exact,10,Above average,Above average,Above average,3000,700,87.50,30
+tent stakes,Search - Generic tents,Accessories,Broad,2,Below average,Below average,Below average,1500,50,47.50,0

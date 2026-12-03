@@ -1,0 +1,6 @@
+Campaign,Bid strategy type,Target CPA,Target ROAS,Cost,Conversions,Conv. value,Search impr. share,Search lost IS (rank)
+Search - Brand,Target impression share,--,--,1650.00,210,23100.00,92.00%,3.00%
+Search - Generic tents,Target CPA,35.00,--,8400.00,300,45000.00,41.00%,34.00%
+Search - Backpacking,Target CPA,30.00,--,380.00,9,1620.00,38.00%,40.00%
+PMax - All products,Target ROAS,--,400%,14700.00,380,70560.00,--,--
+Search - Competitors,Manual CPC,--,--,1470.00,42,7560.00,22.00%,61.00%

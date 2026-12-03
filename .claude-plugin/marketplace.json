@@ -1,0 +1,22 @@
+{
+  "name": "ppc-mcp",
+  "description": "PPC MCP skills for Claude: budget split, search terms audit, Quality Score breakdown and bid strategy check across Google Ads, Meta Ads and Microsoft Ads. The Ryze AI connector lets Claude read your ad accounts without exports.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-ppc-mcp&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "ppc",
+      "source": "./",
+      "version": "1.2.1",
+      "description": "PPC skills for Claude across Google Ads, Meta Ads and Microsoft Ads: budget split, search terms audit, Quality Score breakdown, bid strategy check. Works from your exports; with Ryze AI, Claude reads live data and changes something only after you confirm it."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.1",
+      "description": "Ryze AI remote MCP server for Claude Code (https://connector.get-ryze.ai/mcp): ask about your Google Ads, Meta Ads and Microsoft Ads data without exports."
+    }
+  ]
+}

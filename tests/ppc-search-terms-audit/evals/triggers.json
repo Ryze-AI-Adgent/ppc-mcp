@@ -1,0 +1,58 @@
+{
+  "skill": "ppc-search-terms-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which search terms are wasting money in Google Ads and Bing? Search term reports attached, target CPA 40.",
+    "Build me a negative keyword list from these Google Ads and Microsoft Ads search terms. Files attached.",
+    "The same searches show up in two ad groups. Which one should keep them? Search terms report attached.",
+    "ai ppc tool for google ads: find wasted spend in my search terms. Report attached, target 40 EUR per sale.",
+    "Find search terms I should add as exact keywords. Google and Microsoft search term exports attached."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Why is my Quality Score low?",
+      "similar_because": "keywords, Google Ads",
+      "right_skill": "ppc-quality-score-breakdown"
+    },
+    {
+      "prompt": "Find keyword ideas for a new tent campaign with search volumes.",
+      "similar_because": "keywords",
+      "right_skill": "none (keyword research)"
+    },
+    {
+      "prompt": "Audit my Performance Max search categories.",
+      "similar_because": "search terms",
+      "right_skill": "Google Ads skills in ryze-ai-agent-google-ads-skills"
+    },
+    {
+      "prompt": "Split my budget between Google and Meta.",
+      "similar_because": "PPC",
+      "right_skill": "ppc-budget-split"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "got the search query report from bing and google for last month. what should be negative? we don't do rentals",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Lots of clicks on 'free' and 'used' searches. Clean them up across both accounts. Files attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write ad copy for our backpacking tents.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Is my Google Ads conversion tracking double counting?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

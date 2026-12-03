@@ -1,0 +1,58 @@
+{
+  "skill": "ppc-quality-score-breakdown",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Why is my Quality Score low in Google Ads and Microsoft Ads? Keyword exports with the score columns attached.",
+    "Break down my Quality Score by expected CTR, ad relevance and landing page. Files attached.",
+    "Half my keywords have Quality Score 4. What should I fix first? Google keywords export attached.",
+    "Which ad groups have a landing page problem according to Quality Score? Exports attached.",
+    "Is it the ads or the landing page? Keyword report with Quality Score attached, target CPA 40."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which search terms waste money?",
+      "similar_because": "keywords, Google Ads",
+      "right_skill": "ppc-search-terms-audit"
+    },
+    {
+      "prompt": "Check my landing page speed.",
+      "similar_because": "landing page",
+      "right_skill": "none (page speed is outside this skill)"
+    },
+    {
+      "prompt": "Write new headlines for my family tents ad group.",
+      "similar_because": "ads",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Is my target CPA right?",
+      "similar_because": "Google Ads settings",
+      "right_skill": "ppc-bid-strategy-check"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "qs is 3 to 5 on most generic keywords on google and bing, why? exports attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Which part of Quality Score hurts us most, weighted by spend? Both keyword files attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Draft a new Microsoft Ads campaign for tents.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "How many people search for 'family tent' per month?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

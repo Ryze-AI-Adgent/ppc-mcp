@@ -1,0 +1,33 @@
+{
+  "name": "ppc",
+  "displayName": "PPC MCP skills by Ryze AI",
+  "version": "1.2.1",
+  "description": "PPC MCP skills for Claude across Google Ads, Meta Ads and Microsoft Ads: budget split, search terms audit, Quality Score breakdown and bid strategy check. They work from your exports. Add the ryze-connector plugin from the same marketplace and Claude reads your live ad accounts through the Ryze AI MCP server, and changes a budget, target, keyword or negative only after you confirm it.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-ppc-mcp&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-ppc-mcp&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-ppc-mcp",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "ppc",
+    "ppc-mcp",
+    "mcp",
+    "google-ads",
+    "meta-ads",
+    "microsoft-ads",
+    "bing-ads",
+    "search-ads",
+    "ppc-audit",
+    "search-terms",
+    "quality-score",
+    "bid-strategy",
+    "budget-allocation",
+    "claude-skills",
+    "claude-code",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

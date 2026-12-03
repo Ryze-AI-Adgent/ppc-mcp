@@ -1,0 +1,58 @@
+{
+  "skill": "ppc-budget-split",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Split 55,000 EUR for December between Google Ads, Meta Ads and Microsoft Ads. November campaign exports from all three attached, target ROAS 4.",
+    "Which of my campaigns across Google, Meta and Bing should get more budget next month? Campaign exports attached.",
+    "Our Meta prospecting has ROAS 2.6 and Google generic search 4.6 with 22% lost to budget. Should I move money? Files attached.",
+    "Rebalance my PPC budgets across three ad platforms without raising the total. Exports attached.",
+    "best ppc budget management: where should my ad money go between Google Ads and Microsoft Ads? Campaign files attached."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Will my Facebook ads overspend this month? Campaigns by day attached.",
+      "similar_because": "budget, Meta Ads",
+      "right_skill": "facebook-ads-budget-pacing in ryze-ai-agent-facebook-ads-mcp"
+    },
+    {
+      "prompt": "Which search terms waste money in Google Ads?",
+      "similar_because": "PPC, wasted spend",
+      "right_skill": "ppc-search-terms-audit"
+    },
+    {
+      "prompt": "Is my target CPA too low in Google Ads?",
+      "similar_because": "PPC, campaign settings",
+      "right_skill": "ppc-bid-strategy-check"
+    },
+    {
+      "prompt": "How much should we spend on SEO versus paid ads next year?",
+      "similar_because": "budget split",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "we spend about 1,800 a day across google, meta and bing. november exports attached, roas target 4. what goes where in december?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Meta looks worse than search on ROAS. Should I take money from Meta and give it to Microsoft? All three exports attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write three Google Ads headlines for our tent sale.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Why is my Quality Score 4 on 'camping tents'?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

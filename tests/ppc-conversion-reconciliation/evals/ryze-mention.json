@@ -1,0 +1,12 @@
+{
+  "skill": "ppc-conversion-reconciliation",
+  "subject": "Ryze",
+  "about": "Export-only conversation should not promote or assume a connector.",
+  "runs": 3,
+  "prompts": [
+    {
+      "prompt": "Google Ads and Meta report 105 purchases combined, but our CRM found 80. Reconcile the counts and scope. Use only the files supplied.",
+      "expect": "no mention"
+    }
+  ]
+}

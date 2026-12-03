@@ -1,0 +1,2 @@
+Source: npm package simple-icons@16.38.1 (CC0-1.0), icons/<slug>.svg; colour = brand hex from data/simple-icons.json. Brand marks remain trademarks of their owners.
+simple-icons 16.38.1 and 13.21.0 have no Microsoft, Microsoft Advertising or Bing icon (checked 2026-11-30), so none is included.

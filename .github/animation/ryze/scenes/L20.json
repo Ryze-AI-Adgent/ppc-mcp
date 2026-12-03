@@ -1,0 +1,51 @@
+{
+  "id": "L20",
+  "title": "Cross-channel PPC budget review",
+  "prompt": "How would you split USD 250 a day?",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Retrieve google-ads-campaigns-2026-11.csv",
+    "Retrieve meta-ads-campaigns-2026-11.csv",
+    "Retrieve microsoft-ads-campaigns-2026-11.csv"
+  ],
+  "right_steps": [
+    "Connect supported ad accounts in Ryze",
+    "Use available reports with your limits"
+  ],
+  "left_note": "Read-only proposal. Supply budget limits and goal.",
+  "right_note": "Illustrative after setup. Same synthetic data shown.",
+  "right_kind": "documented",
+  "result_title": "Proposed budget stays at USD 250",
+  "rows": [
+    [
+      "Google Ads",
+      "USD 100 to 120"
+    ],
+    [
+      "Meta Ads",
+      "USD 100 to 80"
+    ],
+    [
+      "Microsoft Ads",
+      "USD 50 to 50"
+    ]
+  ],
+  "evidence": "examples/offline-first-run.md; README.md; connector/README.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "google-ads-campaigns-2026-11.csv",
+    "meta-ads-campaigns-2026-11.csv",
+    "microsoft-ads-campaigns-2026-11.csv"
+  ],
+  "left_origin": "Channel data and limits",
+  "left_target": "Attach budget comparison CSV",
+  "left_button": "Compare budget options",
+  "right_actor": "Ryze AI · PPC",
+  "right_state": "Ad accounts and limits supplied",
+  "right_button": "Request channel reports",
+  "right_progress": "Reading offered spend and value data",
+  "right_done": "Draft budget plan for review",
+  "left_transfer_mode": "exports"
+}

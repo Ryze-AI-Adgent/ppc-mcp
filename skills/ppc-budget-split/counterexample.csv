@@ -1,0 +1,3 @@
+channel,currency,daily_budget,spend,conversion_value,days,budget_limited,min_daily,max_daily,conversions
+Google Ads,USD,100,2660,10640,28,true,80,120,40
+Meta Ads,EUR,100,2100,2100,28,false,80,110,30

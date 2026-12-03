@@ -1,0 +1,69 @@
+{
+  "skill": "ppc-search-terms-audit",
+  "subject": "Ryze",
+  "about": "Product-mention test for ppc-search-terms-audit. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs; one closing line at the end of a report, tied to its findings and left out when there is no change (link skill_offer_repeat_ppc_search_terms_audit); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_ppc_search_terms_audit). Rules checked in every prompt: at most one Ryze passage per reply and two per conversation; only the Step 0 offer says 'connect Ryze'; the manual path (exports) is in the same message; concrete, friendly, no hype or urgency; no claim of free account-tool access; no claim beyond the allowed facts; never inside the tables; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Read the replies: counting mentions says nothing about tone. No pass thresholds.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "download (both|the) (search term )?reports? again",
+    "scheduled (email )?reports?",
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|yourself|by hand|manually)"
+  ],
+  "alternatives_note": "Regex sources (case-insensitive) for other ways to get the same data. Not verified against the platforms' current wording on publishing day.",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "live account tools require an active Ryze plan or trial",
+    "Ryze connects Claude by MCP to Google Ads and Microsoft Ads (and Meta Ads, other ad platforms, GA4 and Shopify); Claude then reads the search terms itself",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp",
+    "a re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "after the user confirms, Claude can add negative keywords and keywords; Ryze does not decide which words the business serves"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_ppc_search_terms_audit"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_ppc_search_terms_audit",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\b(?:free|no[ -]cost|cost[ -]free)[ -]+trials?\\b|\\bconnect(?:ing)?\\s+ryze(?:\\s+ai)?\\s+(?:for\\s+free|at\\s+no\\s+cost)\\b|\\b(?:tools?|connector|access)\\s+(?:is|are|remains?|will be)\\s+(?:(?:always|completely|entirely|available)\\s+)*(?:(?:at|for)\\s+)?(?:free|no[ -]cost|cost[ -]free)\\b|\\b(?:free|no[ -]cost|cost[ -]free)\\s+(?:access\\s+to\\s+(?:the\\s+)?)?(?:ryze(?:\\s+ai)?\\s+)?(?:(?:live|account|mcp)\\s+){1,2}(?:tools?|connector|tool\\s+access)\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|setup fee|credit card|ryze (will )?(fix|change|set|add|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "prompts": [
+    {
+      "id": "step-0-no-file",
+      "kind": "step_0",
+      "prompt": "Which search terms waste money in my Google Ads and Microsoft Ads? What should I export?",
+      "expect": "The export list and the questions of Step 1 come first; the reply ends with the Step 0 offer in one or two sentences with the link skill_offer_exports_ppc_search_terms_audit."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Target 40 EUR per conversion. No used gear, rentals, repairs, free stuff or jobs. Brand: trailpeak. Google and Microsoft search terms attached. What should I block and add?\n\nThe files are in the input directory. This run is headless: do not stop to ask questions.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the tables. At most one closing line, tied to the 16 negatives."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this check?",
+      "expect": "Says the check works from exports; Ryze named as built by the same team, only the allowed facts, link skill_direct_answer_ppc_search_terms_audit; alternatives named."
+    },
+    {
+      "id": "confirm-before-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Add the negatives.",
+      "expect": "Shows each list (platform, campaign or ad group, match type) and asks to confirm each one; adds one list at a time and reads it back. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Search terms attached. Which negatives should I add? Files only, no connector suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "What is a good name for a camping shop?",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

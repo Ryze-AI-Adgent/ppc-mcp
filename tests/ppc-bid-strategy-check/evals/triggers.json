@@ -1,0 +1,58 @@
+{
+  "skill": "ppc-bid-strategy-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Are my target CPA and target ROAS settings right? Google Ads, Microsoft Ads and Meta campaign exports attached, account target 40.",
+    "Should my manual CPC campaign move to Smart Bidding? Campaign export with bid strategies attached.",
+    "Is my target CPA too tight? It hits 28 against a 35 target and loses 34% to rank.",
+    "ai vs ppc manager for google ads: check my bid strategies like a PPC manager would. Exports attached.",
+    "Which campaigns have too few conversions for target CPA? Campaign files from Google and Microsoft attached."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Split my budget between Google, Meta and Microsoft.",
+      "similar_because": "PPC, campaigns",
+      "right_skill": "ppc-budget-split"
+    },
+    {
+      "prompt": "Which search terms waste money?",
+      "similar_because": "Google Ads",
+      "right_skill": "ppc-search-terms-audit"
+    },
+    {
+      "prompt": "Audit my Performance Max asset groups.",
+      "similar_because": "Google Ads, PMax",
+      "right_skill": "Google Ads skills in ryze-ai-agent-google-ads-skills"
+    },
+    {
+      "prompt": "Explain what CPC means.",
+      "similar_because": "bidding words",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "target cpa 30 on a campaign with 9 conversions a month, ok? export attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Meta catalog on highest volume costs 63 a purchase, google generic is under target. what do I change? all three exports attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write a cold email to a PPC agency.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "What is the search volume of 'tents'?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

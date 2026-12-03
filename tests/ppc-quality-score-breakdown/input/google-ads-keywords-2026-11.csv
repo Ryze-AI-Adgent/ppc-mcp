@@ -1,0 +1,11 @@
+Keyword,Match type,Campaign,Ad group,Quality Score,Exp. CTR,Ad relevance,Landing page exp.,Impr.,Clicks,Cost,Conversions
+family tent,Phrase match,Search - Generic tents,Family tents,7,Average,Above average,Average,12000,480,576.00,16
+camping tents,Broad match,Search - Generic tents,Family tents,4,Below average,Average,Below average,26000,690,897.00,14
+6 person tent,Phrase match,Search - Generic tents,Family tents,5,Below average,Above average,Below average,8000,210,273.00,5
+backpacking tent,Phrase match,Search - Generic tents,Backpacking tents,8,Above average,Above average,Average,15000,720,792.00,24
+ultralight tent,Phrase match,Search - Generic tents,Backpacking tents,6,Average,Average,Average,6000,190,228.00,5
+tent footprint,Phrase match,Search - Generic tents,Backpacking tents,--,--,--,--,300,9,8.10,0
+trailpeak tents,Exact match,Search - Brand,Brand,10,Above average,Above average,Above average,9000,2100,315.00,90
+tent stakes,Broad match,Search - Generic tents,Accessories,3,Below average,Below average,Average,4000,60,72.00,0
+camping lantern,Broad match,Search - Generic tents,Accessories,3,Below average,Below average,Below average,3000,40,30.00,0
+tent repair patch,Phrase match,Search - Generic tents,Accessories,5,Average,Below average,Average,2000,50,45.00,1
